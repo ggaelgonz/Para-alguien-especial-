@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien especial ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            max-width: 90%;
+            width: 400px;
+            z-index: 10;
+            border: 2px solid #ff85a1;
+            animation: aparecer 1.5s ease-out;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .heart-btn {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff7096;
+        }
+
+        /* Animación de las flores flotantes */
+        .elemento-flotante {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            pointer-events: none;
+            animation: flotar 5s linear infinite;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REPRODUCTOR CON LA CANCIÓN "AHÍ" DE ADÁN CRUZ -->
+    <audio id="musica-fondo" loop>
+        <source src="https://archive.org/download/adan-cruz-ahi/Adan%20Cruz%20-%20Ahi.mp3" type="audio/mpeg">
+        Tu navegador no soporta este elemento de audio.
+    </audio>
+
+    <div class="card">
+        <!-- Puedes cambiar el título y mensaje aquí abajo -->
+        <h1>¡Hola mi niña!✨</h1>
+        <p> Hoy quería recordarte lo mucho que me gustas, sé que hemos tenido días en donde no entendemos lo que está pasando, pero me importas demasiado por eso mismo estoy aquí, solo quería decirte que te quiero con todo mi corazón y no quiero que te alejes de mí. Presiona el botón para ver algo bonito.</p>
+        <button class="heart-btn" onclick="iniciarSorpresa()">Presiona aquí ❤️</button>
+    </div>
+
+    <script>
+        const emojis = ['🌸', '🌹', '🌷', '🌺', '🌻', '✨', '❤️', '💝'];
+
+        function crearElemento() {
+            const elemento = document.createElement('div');
+            elemento.classList.add('elemento-flotante');
+            elemento.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            elemento.style.left = Math.random() * 100 + 'vw';
+            elemento.style.fontSize = Math.random() * (35 - 20) + 20 + 'px';
+            
+            const duracion = Math.random() * (6 - 3) + 3;
+            elemento.style.animationDuration = duracion + 's';
+
+            document.body.appendChild(elemento);
+
+            setTimeout(() => {
+                elemento.remove();
+            }, duracion * 1000);
+        }
+
+        function iniciarSorpresa() {
+            // Inicia la rola de Adán Cruz
+            const musica = document.getElementById('musica-fondo');
+            musica.play().catch(error => {
+                console.log("Error al reproducir:", error);
+            });
+
+            // Lanza la lluvia de flores y corazones
+            for(let i = 0; i < 30; i++) {
+                setTimeout(crearElemento, i * 100);
+            }
+            setInterval(crearElemento, 300);
+        }
+    </script>
+</body>
+</html>
